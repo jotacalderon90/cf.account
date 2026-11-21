@@ -2,7 +2,14 @@
 
 <!--define:title-->Perfil<!--/define:title-->
 
+<!--define:head-->
+<link rel="stylesheet" href="{{data:doc.__hostArchivosPublicos}}/assets/lib/trascender/guide-tour/guide-tour.css" />
+<!--/define:head-->
+
 <!--define:script-->
+  
+  <script type="text/javascript" src="/account/01.perfil/guide-steps.js"></script>
+  <script type="text/javascript" src="{{data:doc.__hostArchivosPublicos}}/assets/lib/trascender/guide-tour/guide-tour.js"></script>
   <script>
     const env = '{{data:process.env.NODE_ENV}}';
     const user_roles = JSON.parse('{{data:doc.roles}}');
@@ -23,13 +30,22 @@
       <form action="/api/account" method="POST" class="mt-4" onsubmit="return account_update()">
 					<h4>Perfil de <small>{{data:doc.user.email}}</small></h4>
 					<hr>
-					<label>Contraseña</label>
-					<input class="form-control" placeholder="Password" name="password" type="password" value="{{data:doc.user.password}}" />
+          <div id="dv-password" >          
+            <label>Contraseña</label>
+            <input class="form-control" placeholder="Password" name="password" type="password" value="{{data:doc.user.password}}" />
+          </div>
 					<br>
-					<label>Nickname</label>
-					<input class="form-control" placeholder="Nickname" name="nickname" type="text" value="{{data:doc.user.nickname}}" />
+          <div id="dv-nickname" >   
+            <label>Nickname</label>
+            <input class="form-control" placeholder="Nickname" name="nickname" type="text" value="{{data:doc.user.nickname}}" />
+          </div>
 					<br>
-					<button type="submit" class="btn btn-lg btn-success btn-block" name="button" value="UPDATE">Guardar</button>			
+          <button 
+            id="btn-guardar"
+            type="submit" 
+            class="btn btn-lg btn-success btn-block" 
+            name="button" 
+            value="UPDATE">Guardar</button>			
           <!--
           <br>
           <br>

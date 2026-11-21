@@ -2,7 +2,14 @@
 
 <!--define:title-->Gestión de Usuarios | Administración<!--/define:title-->
 
+<!--define:head-->
+<link rel="stylesheet" href="{{data:doc.__hostArchivosPublicos}}/assets/lib/trascender/guide-tour/guide-tour.css" />
+<!--/define:head-->
+
 <!--define:script-->
+
+  <script type="text/javascript" src="account/06.admin_users/guide-steps.js"></script>
+  <script type="text/javascript" src="{{data:doc.__hostArchivosPublicos}}/assets/lib/trascender/guide-tour/guide-tour.js"></script>
   <script>
     const env = '{{data:process.env.NODE_ENV}}';
     const user_roles = JSON.parse('{{data:doc.roles}}');
@@ -24,10 +31,10 @@
 		<main class="flex-grow-1 px-md-4 mb-4" style="min-width: 0;">
       
       <div class="d-flex justify-content-between align-items-center mt-4 mb-3">
-        <h4 class="m-0" v-on:dblclick="users.refresh()" title="Doble click para refrescar">
+        <h4 class="m-0" v-on:dblclick="users.refresh()" title="Doble click para refrescar" id="h4-title">
           <i class="fas fa-users-cog me-2 text-primary"></i>Lista de Usuarios
         </h4>
-        <button class="btn btn-primary d-flex align-items-center" v-on:click="users.create()">
+        <button class="btn btn-primary d-flex align-items-center" v-on:click="users.create()" id="btn-create">
           <i class="fa fa-user-plus me-2"></i><span>Nuevo Usuario</span>
         </button>
       </div>
@@ -35,13 +42,13 @@
       <div class="card shadow-sm mb-4">
         <div class="card-body p-0">
           <div class="p-3 bg-light border-bottom d-flex gap-2">
-            <div class="input-group flex-grow-1">
+            <div class="input-group flex-grow-1" id="dv-filter">
               <span class="input-group-text bg-white border-end-0">
                 <i class="fa fa-search text-muted"></i>
               </span>
               <input type="text" class="form-control border-start-0" placeholder="Buscar por email o rol..." v-model="users.filterText">
             </div>
-            <div class="dropdown">
+            <div class="dropdown" id="dv-filter-rol">
               <button class="btn btn-outline-secondary dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
                 <i class="fa fa-filter me-1"></i> Filtrar por Rol
               </button>
@@ -53,14 +60,14 @@
                 </li>
               </ul>
             </div>
-            <button class="btn btn-outline-secondary btn-default d-flex align-items-center" v-on:click="users.copy()" title="Copiar correos descargados separados por coma">
+            <button class="btn btn-outline-secondary btn-default d-flex align-items-center" v-on:click="users.copy()" title="Copiar correos descargados separados por coma" id="btn-copy-email">
               <i class="fa fa-copy me-2"></i>
             </button>
           </div>
           
           <div class="table-responsive">
             <table class="table table-hover align-middle mb-0">
-              <thead class="table-light">
+              <thead class="table-light" id="tbl-users">
                 <tr>
                   <th style="width: 50px;">#</th>
                   <th>Usuario</th>
@@ -85,11 +92,11 @@
                       </span>
                     </template>
                     <span v-else class="text-muted small italic">Sin roles</span>
-                    <button class="btn btn-link btn-sm p-0 ms-1 text-muted" v-on:click="users.changeRoles(row)" v-show="users.canAdmin">
+                    <button class="btn btn-link btn-sm p-0 ms-1 text-muted" v-on:click="users.changeRoles(row)" v-show="users.canAdmin" id="btn-roles">
                       <i class="fa fa-edit x-small"></i>
                     </button>
                   </td>
-                  <td class="text-center">
+                  <td class="text-center" id="td-user-state">
                     <div class="form-check form-switch d-inline-block" v-show="users.canAdmin">
                       <input class="form-check-input" type="checkbox" role="switch" :checked="row.activate" v-on:change="users.activate(row)" style="cursor: pointer;">
                     </div>
@@ -99,21 +106,21 @@
                   </td>
                   <td class="text-center" v-show="users.canAdmin">
                     <div class="btn-group btn-group-sm">
-                      <button class="btn btn-outline-info" v-on:click="users.changePassword(row)" title="Cambiar contraseña">
+                      <button class="btn btn-outline-info" v-on:click="users.changePassword(row)" title="Cambiar contraseña" id="btn-change-password">
                         <i class="fa fa-key me-1"></i> Pass
                       </button>
-                      <button class="btn btn-outline-secondary" v-on:click="users.enableRecovery(row)" title="Enviar correo de recuperación">
+                      <button class="btn btn-outline-secondary" v-on:click="users.enableRecovery(row)" title="Enviar correo de recuperación" id="btn-reset-password">
                         <i class="fa fa-envelope"></i>
                       </button>
                     </div>
                   </td>
                   <td class="text-center" v-show="users.can_goto_database">
-                    <a target="_blank" class="btn btn-sm btn-outline-primary" :href="users.getLinkDatabase(row.id)">
+                    <a target="_blank" class="btn btn-sm btn-outline-primary" :href="users.getLinkDatabase(row.id)" id="a-database">
                       <i class="fa fa-database"></i>
                     </a>
                   </td>
                   <td class="text-center" v-show="users.canAdmin">
-                    <button class="btn btn-sm btn-outline-danger" v-on:click="users.delete(row.id)">
+                    <button class="btn btn-sm btn-outline-danger" v-on:click="users.delete(row.id)" id="btn-delete">
                       <i class="fa fa-trash"></i>
                     </button>
                   </td>
@@ -127,7 +134,7 @@
             </table>
           </div>
           
-          <div class="card-footer bg-white d-flex justify-content-between align-items-center">
+          <div class="card-footer bg-white d-flex justify-content-between align-items-center" id="dv-footer">
             <span class="small text-muted">Mostrando {{users.obtained}} de {{users.cant}} usuarios</span>
             <button v-if="users.obtained < users.cant" class="btn btn-sm btn-primary" v-on:click="users.getCollection()">
               Cargar más <i class="fa fa-chevron-down ms-1"></i>
