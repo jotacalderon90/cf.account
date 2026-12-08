@@ -40,14 +40,34 @@ module.exports = {
         const cached = await redis.get(cacheKey);
         if (cached) return cached;
       }
+      
+      const baseURL = getBaseURL(domain);
+      const options = getOptions(domain);
+      
+      // 1. Verificar existencia
+      const existsResponse = await request.get(`${baseURL}${apiBase}/exists/${pathEncoded}`, options);
 
-      const serviceContent = await request.get(getBaseURL(domain) + `${apiBase}/get/${pathEncoded}`, getOptions(domain));
+      logger.info(existsResponse);
+
+      if (existsResponse?.data?.statusCode !== 200) {
+        throw new Error(existsResponse);
+      }
       
-      logger.info(serviceContent);
+      const existsJson = JSON.parse(existsResponse.data.body);
+
+      if (existsJson.data !== true) {
+        logger.info(`${baseURL} no contiene configuración oauth2`);
+        return null;
+      }
+
+      // 2. Solo si existe, obtener el contenido
+      const contentResponse = await request.get(`${baseURL}${apiBase}/get/${pathEncoded}`, options);
+
+      logger.info(contentResponse);
       
-      if(serviceContent.data.statusCode === 200) {
+      if(contentResponse.data.statusCode === 200) {
         
-        const json = JSON.parse(serviceContent.data.body);
+        const json = JSON.parse(contentResponse.data.body);
         
         if (redis.client) {
           redis.set(cacheKey, json, ((60*60)*24));//ttl=1seg - 24h
@@ -56,7 +76,7 @@ module.exports = {
         return json;
       }
       
-      return null;      
+      return null;  
     } catch (error) {
       logger.error(error);
     }
