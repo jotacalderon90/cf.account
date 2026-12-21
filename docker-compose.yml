@@ -1,6 +1,5 @@
-
 services:
-       
+
   account:
     build:
       context: .
@@ -14,24 +13,8 @@ services:
       - .env.production
     volumes:
       - /var/log/trascender/account:/srv/cf.account/logs
-
-      - ../../domain/comercialastorga.cl/cf.account/:/srv/cf.account/frontend/assets/domains/account.comercialastorga.cl
     environment:
       NODE_ENV: "production"
       PORT: 2202
     ports:
       - "127.0.0.1:2202:2202"
-    networks:
-      - red_cliente_jotace
-      - red_mongo
-      - red_redis
-
-networks:
-  red_cliente_jotace:
-    external: true
-  red_mongo:
-    external: true
-  red_redis:
-    external: true
-
-
