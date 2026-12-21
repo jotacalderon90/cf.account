@@ -1,6 +1,4 @@
-'use strict';
-
-const constants = require('../constants');
+import constants from '../constants.js';
 
 const _constants = structuredClone(constants);
 
@@ -15,4 +13,4 @@ _constants.error.rest.renderAdminRoles = 'Error al renderizar administración de
 _constants.error.rest.renderAdminUsers = 'Error al renderizar administración de usuarios';
 _constants.error.rest.renderFormAdmin = 'Error al renderizar formulario de administrador';
 
-module.exports = _constants;
+export default _constants;

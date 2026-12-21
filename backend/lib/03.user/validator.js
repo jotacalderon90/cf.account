@@ -1,10 +1,8 @@
-'use strict';
+import { z } from 'zod';
 
-const { z } = require('zod');
+import password from '../password.js';
 
-const password = require('../password');
-
-module.exports = {
+export default {
   create: z.object({
     email: z
       .string()

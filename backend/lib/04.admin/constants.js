@@ -1,6 +1,4 @@
-'use strict';
-
-const constants = require('../constants');
+import constants from '../constants.js';
 
 const _constants = structuredClone(constants);
 
@@ -19,4 +17,4 @@ _constants.messages.createadmin = {
   p: 'Se ha creado el usuario administrador de manera correcta',
 };
 
-module.exports = _constants;
+export default _constants;

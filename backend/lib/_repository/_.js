@@ -1,13 +1,12 @@
-'use strict';
+import mongo from './mongo/index.js';
+import oracle from './oracle/index.js';
 
-const validMotor = ['mongo', 'oracle'];
+const motores = { mongo, oracle };
+const motor = process.env.DB_MOTOR;
 
-if (validMotor.indexOf(process.env.DB_MOTOR) === -1) {
-  console.log('Motor de BD inválido');
-  process.exit(0);
+if (!motores[motor]) {
+  console.error('Motor de BD inválido');
+  process.exit(1);
 }
 
-module.exports = {
-  role: require('./' + process.env.DB_MOTOR + '/role'),
-  user: require('./' + process.env.DB_MOTOR + '/user'),
-};
+export const { role, user } = motores[motor];

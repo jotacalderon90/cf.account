@@ -1,9 +1,6 @@
-'use strict';
+import controlador from './lib/05.google/controller.js';
 
-const controlador = require('./lib/05.google/controller');
-
-module.exports = {
-
+export default {
   /**
    * @swagger
    * /api/account/googleoauth/callback:
@@ -29,5 +26,4 @@ module.exports = {
   //@route('/api/account/googleoauth/callback')
   //@method(['get'])
   googleoauthcallback: controlador.googleoauthcallback,
-
 };

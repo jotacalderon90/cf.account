@@ -1,8 +1,6 @@
-'use strict';
+import controlador from './lib/04.admin/controller.js';
 
-const controlador = require('./lib/04.admin/controller');
-
-module.exports = {
+export default {
   /**
    * @swagger
    * /api/admin/account/tracking:

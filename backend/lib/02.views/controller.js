@@ -1,18 +1,17 @@
-'use strict';
+import log from 'cl.jotacalderon.cf.framework/lib/log.js';
+import response from 'cl.jotacalderon.cf.framework/lib/response.js';
 
-const logger = require('cl.jotacalderon.cf.framework/lib/log')(__filename);
-const response = require('cl.jotacalderon.cf.framework/lib/response');
+import googleOauth2 from '../google.oauth2.js';
+import microsoftOauth2 from '../microsoft.oauth2.js';
+import domain from '../domain.js';
+import view from '../view.js';
 
-const googleOauth2 = require('../google.oauth2');
-const microsoftOauth2 = require('../microsoft.oauth2');
+import constants from './constants.js';
+import validator from './validator.js';
 
-const domain = require('../domain');
-const view = require('../view');
+const logger = log(import.meta.filename);
 
-const constants = require('./constants');
-const validator = require('./validator');
-
-module.exports = {
+export default {
   renderIndex: async function (req, res) {
     try {
       res.render(await view('account/01.perfil/_', req.headers.host), {
@@ -59,22 +58,22 @@ module.exports = {
 
   renderLogin: async function (req, res) {
     try {
-      
       const viewName = await view('account/03.login/_', req.headers.host);
-      
+
       const googleOauth2Link = await googleOauth2.getURL(domain.getParentDomain(req.headers.host));
-      
-      const microsoftOauth2Link = await microsoftOauth2.getURL(domain.getParentDomain(req.headers.host));
-      
+
+      const microsoftOauth2Link = await microsoftOauth2.getURL(
+        domain.getParentDomain(req.headers.host)
+      );
+
       const params = {
         __hostArchivosPublicos: domain.getHostArchivosPublicos(req),
         redirectTo: req.query.redirectoTo,
         googleOauth2Link: googleOauth2Link,
-        microsoftOauth2Link: microsoftOauth2Link
+        microsoftOauth2Link: microsoftOauth2Link,
       };
-      
+
       res.render(viewName, params);
-      
     } catch (error) {
       logger.error(error, req.headers.host);
       response.renderError(
@@ -89,7 +88,7 @@ module.exports = {
     try {
       if (process.env.CANRECOVERY == '1') {
         res.render(await view('account/04.forget/_', req.headers.host), {
-          __hostArchivosPublicos: domain.getHostArchivosPublicos(req)
+          __hostArchivosPublicos: domain.getHostArchivosPublicos(req),
         });
       } else {
         res.redirect('/');
@@ -116,7 +115,7 @@ module.exports = {
 
         res.render(await view('account/05.recovery/_', req.headers.host), {
           __hostArchivosPublicos: domain.getHostArchivosPublicos(req),
-          ...parseResult.data
+          ...parseResult.data,
         });
       } else {
         res.redirect('/');

@@ -1,10 +1,9 @@
-'use strict';
+import jwt from 'jsonwebtoken';
+import log from 'cl.jotacalderon.cf.framework/lib/log.js';
 
-const logger = require('cl.jotacalderon.cf.framework/lib/log')(__filename);
+const logger = log(import.meta.filename);
 
-const jwt = require('jsonwebtoken');
-
-module.exports = {
+export default {
   encode: function (id) {
     return jwt.sign(
       {

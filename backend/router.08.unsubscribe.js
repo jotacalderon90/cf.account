@@ -1,12 +1,6 @@
-/*
-20260825:servicios para permitir al usuario desubscribirse a las notificaciones por correo
-*/
+import controlador from './lib/08.unsubscribe/controller.js';
 
-'use strict';
-
-const controlador = require('./lib/08.unsubscribe/controller');
-
-module.exports = {
+export default {
   /**
    * @swagger
    * /unsubscribe/{hash}:

@@ -1,16 +1,16 @@
-'use strict';
+import log from 'cl.jotacalderon.cf.framework/lib/log.js';
+import redis from 'cl.jotacalderon.cf.framework/lib/redis.js';
 
-const logger = require('cl.jotacalderon.cf.framework/lib/log')(__filename);
-const redis = require('cl.jotacalderon.cf.framework/lib/redis');
+import constants from './constants.js';
 
-const constants = require('./constants');
+import hooks from '../hooks.js';
+import password from '../password.js';
 
-const hooks = require('../hooks');
-const password = require('../password');
+import { user } from '../_repository/_.js';
 
-const { user } = require('../_repository/_');
+const logger = log(import.meta.filename);
 
-module.exports = {
+export default {
   tracking: async function (host) {
     try {
       const sessions = [];

@@ -1,10 +1,9 @@
-'use strict';
+import log from 'cl.jotacalderon.cf.framework/lib/log.js';
+import request from 'cl.jotacalderon.cf.framework/lib/request.js';
 
-const logger = require('cl.jotacalderon.cf.framework/lib/log')(__filename);
+const logger = log(import.meta.filename);
 
-const request = require('cl.jotacalderon.cf.framework/lib/request');
-
-module.exports = {
+export default {
   pushOnCreate: async function (email) {
     try {
       if (process.env.HOST_PUSH) {

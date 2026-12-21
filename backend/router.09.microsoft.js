@@ -1,9 +1,6 @@
-'use strict';
+import controlador from './lib/09.microsoft/controller.js';
 
-const controlador = require('./lib/09.microsoft/controller');
-
-module.exports = {
-
+export default {
   /**
    * @swagger
    * /api/account/microsoftauth/callback:
@@ -29,5 +26,4 @@ module.exports = {
   //@route('/api/account/microsoftauth/callback')
   //@method(['get'])
   microsoftoauthcallback: controlador.microsoftoauthcallback,
-
 };

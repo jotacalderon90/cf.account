@@ -1,13 +1,6 @@
-/*
-20260824:servicios expuestos para otros sistemas
-caso 1° desde mailing saber usuarios subscritos para mailing
-*/
+import controlador from './lib/07.external/controller.js';
 
-'use strict';
-
-const controlador = require('./lib/07.external/controller');
-
-module.exports = {
+export default {
   /**
    * @swagger
    * /api/mailing/subscritos:

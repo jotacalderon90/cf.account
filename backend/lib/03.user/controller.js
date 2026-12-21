@@ -1,19 +1,19 @@
-'use strict';
+import log from 'cl.jotacalderon.cf.framework/lib/log.js';
+import response from 'cl.jotacalderon.cf.framework/lib/response.js';
+import accesscontrol from 'cl.jotacalderon.cf.framework/lib/accesscontrol.js';
+import recaptcha from 'cl.jotacalderon.cf.framework/lib/recaptcha.js';
 
-const logger = require('cl.jotacalderon.cf.framework/lib/log')(__filename);
-const response = require('cl.jotacalderon.cf.framework/lib/response');
-const accesscontrol = require('cl.jotacalderon.cf.framework/lib/accesscontrol');
-const recaptcha = require('cl.jotacalderon.cf.framework/lib/recaptcha');
+import constants from './constants.js';
+import validator from './validator.js';
+import service from './service.js';
 
-const constants = require('./constants');
-const validator = require('./validator');
-const service = require('./service');
+import session from '../session.js';
+import jwt from '../jwt.js';
+import domain from '../domain.js';
 
-const session = require('../session');
-const jwt = require('../jwt');
-const domain = require('../domain');
+const logger = log(import.meta.filename);
 
-module.exports = {
+export default {
   create: async function (req, res) {
     try {
       req.user = await accesscontrol.getUser(req);

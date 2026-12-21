@@ -3,6 +3,7 @@
   "description": "sistema de usuarios para uso generico",
   "version": "0.0.1",
   "private": true,
+  "type": "module",
   "scripts": {
     "start": "node app",
     "dev": "npx nodemon --legacy-watch app",
@@ -21,7 +22,7 @@
     ]
   },
   "dependencies": {
-    "cl.jotacalderon.cf.framework": "1.24.0",
+    "cl.jotacalderon.cf.framework": "1.26.0",
     "oracledb": "26.1.0",
     "zod": "4.6.7",
     "jsonwebtoken": "9.0.3",

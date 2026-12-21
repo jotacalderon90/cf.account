@@ -1,6 +1,4 @@
-'use strict';
-
-const constants = require('../constants');
+import constants from '../constants.js';
 
 const _constants = structuredClone(constants);
 
@@ -26,4 +24,4 @@ _constants.error.rest.login_desactivate = 'Usuario no esta activo';
 
 _constants.error.rest.logout = 'Error al cerrar sesión';
 
-module.exports = _constants;
+export default _constants;

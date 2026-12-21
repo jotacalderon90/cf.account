@@ -1,10 +1,8 @@
-'use strict';
-
-const constants = require('../constants');
+import constants from '../constants.js';
 
 const _constants = structuredClone(constants);
 
 _constants.error.rest.unsubscribe = 'Error al eliminar subscripción :S';
 _constants.error.rest.unsubscribe_notFound = 'No se encontró usuario para eliminar subscripción :|';
 
-module.exports = _constants;
+export default _constants;

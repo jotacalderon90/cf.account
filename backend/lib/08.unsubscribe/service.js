@@ -1,14 +1,14 @@
-'use strict';
+import log from 'cl.jotacalderon.cf.framework/lib/log.js';
 
-const logger = require('cl.jotacalderon.cf.framework/lib/log')(__filename);
+import constants from './constants.js';
 
-const constants = require('./constants');
+import { user } from '../_repository/_.js';
 
-const { user } = require('../_repository/_');
+import unsubscribe from '../unsubscribe.js';
 
-const unsubscribe = require('../unsubscribe');
+const logger = log(import.meta.filename);
 
-module.exports = {
+export default {
   unsubscribe: async function (input) {
     try {
       const email = unsubscribe.decrypt(input.hash);

@@ -1,11 +1,11 @@
-'use strict';
+import argon2 from 'argon2';
+import crypto from 'crypto';
 
-const logger = require('cl.jotacalderon.cf.framework/lib/log')(__filename);
+import log from 'cl.jotacalderon.cf.framework/lib/log.js';
 
-const argon2 = require('argon2');
-const crypto = require('crypto');
+const logger = log(import.meta.filename);
 
-module.exports = {
+export default {
   isValid: function (plainPassword) {
     const regex = /^(?=.*[a-zA-Z])(?=.*\d)(?=.*[^\w\s]).{8,}$/;
     return regex.test(plainPassword);

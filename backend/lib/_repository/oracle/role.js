@@ -1,11 +1,12 @@
-'use strict';
+import oracledb from 'oracledb';
 
-const logger = require('cl.jotacalderon.cf.framework/lib/log')(__filename);
-const oracle = require('cl.jotacalderon.cf.framework/lib/oracle');
-const oracledb = require('oracledb');
-//const AppError = require('../../error');
+import log from 'cl.jotacalderon.cf.framework/lib/log.js';
+import oracle from 'cl.jotacalderon.cf.framework/lib/oracle.js';
+//import AppError from '../../error.js';
 
-const constants = require('../constants');
+import constants from '../constants.js';
+
+const logger = log(import.meta.filename);
 
 const mapRow = function (row) {
   return Object.entries(row).reduce((acc, [key, value]) => {
@@ -16,7 +17,7 @@ const mapRow = function (row) {
 
 const name_collection = 'ROLES';
 
-module.exports = {
+export default {
   total: async function (query) {
     try {
       let sql = `

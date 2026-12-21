@@ -1,6 +1,4 @@
-'use strict';
-
-const constants = require('../constants');
+import constants from '../constants.js';
 
 const _constants = structuredClone(constants);
 
@@ -12,4 +10,4 @@ _constants.error.rest.read_inhost = 'El rol no pertenece al host :|';
 _constants.error.rest.update = 'Error al actualizar rol';
 _constants.error.rest.delete = 'Error al eliminar rol';
 
-module.exports = _constants;
+export default _constants;

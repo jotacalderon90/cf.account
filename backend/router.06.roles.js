@@ -1,8 +1,6 @@
-'use strict';
+import controlador from './lib/06.roles/controller.js';
 
-const controlador = require('./lib/06.roles/controller');
-
-module.exports = {
+export default {
   /**
    * @swagger
    * /api/admin/roles/total:

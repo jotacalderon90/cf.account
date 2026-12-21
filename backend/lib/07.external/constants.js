@@ -1,9 +1,7 @@
-'use strict';
-
-const constants = require('../constants');
+import constants from '../constants.js';
 
 const _constants = structuredClone(constants);
 
 _constants.error.rest.mailingSubscritos = 'Error al obtener mail de usuarios subscritos a mailing';
 
-module.exports = _constants;
+export default _constants;

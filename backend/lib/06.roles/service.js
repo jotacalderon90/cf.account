@@ -1,12 +1,12 @@
-'use strict';
+import log from 'cl.jotacalderon.cf.framework/lib/log.js';
 
-const logger = require('cl.jotacalderon.cf.framework/lib/log')(__filename);
+import constants from './constants.js';
 
-const constants = require('./constants');
+import { role } from '../_repository/_.js';
 
-const { role } = require('../_repository/_');
+const logger = log(import.meta.filename);
 
-module.exports = {
+export default {
   total: async function (host) {
     try {
       return await role.total({ host: host });

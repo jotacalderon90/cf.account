@@ -1,6 +1,6 @@
-'use strict';
+import log from 'cl.jotacalderon.cf.framework/lib/log.js';
 
-const logger = require('cl.jotacalderon.cf.framework/lib/log')(__filename);
+const logger = log(import.meta.filename);
 
 const tracking = function (req, email, host) {
   logger.info('generando tracking');
@@ -25,7 +25,7 @@ const getHost = function (host) {
   return '.' + host.split(':')[0].match(/([^.]+\.[^.]+)$/)[1];
 };
 
-module.exports = {
+export default {
   create: function (req, res, cookie, email, host) {
     logger.info('creando sesion');
 
