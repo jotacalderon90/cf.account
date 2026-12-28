@@ -17,7 +17,7 @@ const getCookie = function (domain) {
     maxAge: 1000 * 60 * 60, // SIEMPRE 1 hora
     secure: process.env.COOKIE_SECURE === '1', // POR PARAMETRO
     sameSite: process.env.COOKIE_SAMESITE || 'Strict', // SIEMPRE
-    domain: process.env.NODE_ENV === 'production' ? domain : undefined,
+    domain: process.env.COOKIE_DOMAIN_UNDEFINED === '1' ? undefined : (process.env.NODE_ENV === 'production') ? domain : undefined,
   };
 };
 
@@ -28,6 +28,7 @@ const getHost = function (host) {
 export default {
   create: function (req, res, cookie, email, host) {
     logger.info('creando sesion');
+    
     logger.info(host);
     
     const domain = getHost(req.headers.host);
