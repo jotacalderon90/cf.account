@@ -28,8 +28,15 @@ const getHost = function (host) {
 export default {
   create: function (req, res, cookie, email, host) {
     logger.info('creando sesion');
+    logger.info(host);
+    
+    const domain = getHost(req.headers.host);
+    logger.info(domain);
+    
+    const cookieObj = getCookie(domain);
+    logger.info(cookieObj);
 
-    res.cookie('Authorization', cookie, getCookie(getHost(req.headers.host)));
+    res.cookie('Authorization', cookie, cookieObj);
 
     if (cookie && email) {
       tracking(req, email, host);
