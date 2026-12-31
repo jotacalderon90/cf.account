@@ -17,6 +17,8 @@ export default {
    *           application/json:
    *             schema:
    *               type: object
+   *       401:
+   *         description: No autenticado
    */
   //@route('/api/mailing/subscritos')
   //@method(['get'])

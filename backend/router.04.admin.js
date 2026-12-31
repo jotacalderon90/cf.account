@@ -8,7 +8,7 @@ export default {
    *     tags:
    *       - Administrador
    *     summary: Obtener seguimiento de usuarios
-   *     description: Obtiene información de seguimiento y actividad de usuarios (solo root)
+   *     description: Obtiene información de seguimiento y actividad de usuarios
    *     x-roles: ['root', 'admin']
    *     responses:
    *       200:
@@ -17,6 +17,8 @@ export default {
    *           application/json:
    *             schema:
    *               type: object
+   *       401:
+   *         description: No autenticado
    */
   //@route('/api/admin/account/tracking')
   //@method(['get'])
@@ -44,6 +46,8 @@ export default {
    *           application/json:
    *             schema:
    *               type: object
+   *       401:
+   *         description: No autenticado
    */
   //@route('/api/admin/account/total')
   //@method(['get'])
@@ -75,6 +79,8 @@ export default {
    *           application/json:
    *             schema:
    *               type: object
+   *       401:
+   *         description: No autenticado
    */
   //@route('/api/admin/account/collection')
   //@method(['get'])
@@ -139,6 +145,8 @@ export default {
    *           application/json:
    *             schema:
    *               type: object
+   *       401:
+   *         description: No autenticado
    */
   //@route('/api/admin/account')
   //@method(['post'])
@@ -181,6 +189,8 @@ export default {
    *           application/json:
    *             schema:
    *               type: object
+   *       401:
+   *         description: No autenticado
    */
   //@route('/api/admin/account/:id')
   //@method(['put'])
@@ -209,6 +219,8 @@ export default {
    *           application/json:
    *             schema:
    *               type: object
+   *       401:
+   *         description: No autenticado
    */
   //@route('/api/admin/account/:id')
   //@method(['delete'])

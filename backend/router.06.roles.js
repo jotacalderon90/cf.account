@@ -17,6 +17,8 @@ export default {
    *           application/json:
    *             schema:
    *               type: object
+   *       401:
+   *         description: No autenticado
    */
   //@route('/api/admin/roles/total')
   //@method(['get'])
@@ -39,6 +41,8 @@ export default {
    *           application/json:
    *             schema:
    *               type: object
+   *       401:
+   *         description: No autenticado
    */
   //@route('/api/admin/roles/collection')
   //@method(['get'])
@@ -72,6 +76,8 @@ export default {
    *           application/json:
    *             schema:
    *               type: object
+   *       401:
+   *         description: No autenticado
    */
   //@route('/api/admin/roles')
   //@method(['post'])
@@ -100,6 +106,8 @@ export default {
    *           application/json:
    *             schema:
    *               type: object
+   *       401:
+   *         description: No autenticado
    */
   //@route('/api/admin/roles/:id')
   //@method(['get'])
@@ -138,6 +146,8 @@ export default {
    *           application/json:
    *             schema:
    *               type: object
+   *       401:
+   *         description: No autenticado
    */
   //@route('/api/admin/roles/:id')
   //@method(['put'])
@@ -166,6 +176,8 @@ export default {
    *           application/json:
    *             schema:
    *               type: object
+   *       401:
+   *         description: No autenticado
    */
   //@route('/api/admin/roles/:id')
   //@method(['delete'])

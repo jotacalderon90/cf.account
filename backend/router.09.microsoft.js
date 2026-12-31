@@ -7,8 +7,8 @@ export default {
    *   get:
    *     tags:
    *       - Microsoft
-   *     summary: Servicio de retorno al hacer login con mocrosoft
-   *     description: Servicio de retorno al hacer login con mocrosoft
+   *     summary: Servicio de retorno al hacer login con microsoft
+   *     description: Servicio de retorno al hacer login con microsoft
    *     parameters:
    *       - in: query
    *         name: code

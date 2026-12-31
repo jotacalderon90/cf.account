@@ -9,6 +9,13 @@ export default {
    *       - Usuarios
    *     summary: desactivar notificaciones por correo de un usuario
    *     description: desactivar notificaciones por correo de un usuario
+   *     parameters:
+   *       - in: path
+   *         name: hash
+   *         required: true
+   *         description: Hash de cancelación de suscripción del usuario
+   *         schema:
+   *           type: string
    *     responses:
    *       200:
    *         description: Respuesta en HTML
