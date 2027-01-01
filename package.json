@@ -30,7 +30,7 @@
     "argon2": "0.45.3",
     "express-recaptcha": "5.1.0",
     "googleapis": "191.0.0",
-    "@azure/msal-node": "7.2.5"
+    "@azure/msal-node": "7.2.6"
   },
   "devDependencies": {
     "eslint": "10.17.0",
