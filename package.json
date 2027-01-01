@@ -23,7 +23,7 @@
     "transform": {}
   },
   "dependencies": {
-    "cl.jotacalderon.cf.framework": "2.0.0",
+    "cl.jotacalderon.cf.framework": "2.0.1",
     "oracledb": "26.2.0",
     "zod": "4.6.7",
     "jsonwebtoken": "9.0.3",
